@@ -1,0 +1,307 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ================================================================
+   6-Theme Palette System x Dual Polarity (Light / Dark)
+   Default: Crimson + Dark (matching Abdullah Ansar's portfolio)
+   ================================================================ */
+
+:root {
+  --font-display: "Barlow Condensed", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-urdu: "Noto Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+
+  /* Light defaults (neutral cool paper) */
+  --bg: #f6f6f7;
+  --surface: #ffffff;
+  --surface-2: #efefef;
+  --surface-3: #e7e7ea;
+  --border: rgba(15, 15, 20, 0.11);
+  --border-strong: rgba(15, 15, 20, 0.22);
+  --text: #111115;
+  --text-muted: #52525e;
+  --text-subtle: #6f6f7e;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+
+  /* Semantic severities */
+  --sev-critical: #dc2626;
+  --sev-high: #ea580c;
+  --sev-elevated: #d97706;
+  --sev-moderate: #2563eb;
+  --sev-watch: #16a34a;
+
+  /* Accent default: Crimson */
+  --accent: #dc2626;
+  --accent-strong: #b91c1c;
+  --accent-soft: rgba(220, 38, 38, 0.1);
+  --accent-glow: rgba(220, 38, 38, 0.28);
+  --accent-fg: #ffffff;
+}
+
+.dark {
+  --bg: #070709;
+  --surface: #0e0e12;
+  --surface-2: #15151b;
+  --surface-3: #1d1d26;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text: #f4f4f6;
+  --text-muted: #a1a1b0;
+  --text-subtle: #7a7a8a;
+  --shadow-card: none;
+
+  --sev-critical: #ef4444;
+  --sev-high: #f97316;
+  --sev-elevated: #eab308;
+  --sev-moderate: #38bdf8;
+  --sev-watch: #22c55e;
+
+  --accent: #ef4444;
+  --accent-strong: #dc2626;
+  --accent-soft: rgba(239, 68, 68, 0.14);
+  --accent-glow: rgba(239, 68, 68, 0.36);
+  --accent-fg: #ffffff;
+}
+
+/* 1. Crimson (Default Red & Dark) */
+[data-palette="crimson"] {
+  --accent: #dc2626;
+  --accent-strong: #b91c1c;
+  --accent-soft: rgba(220, 38, 38, 0.1);
+  --accent-glow: rgba(220, 38, 38, 0.28);
+  --accent-fg: #ffffff;
+}
+.dark[data-palette="crimson"] {
+  --bg: #070709;
+  --surface: #0f0c0e;
+  --surface-2: #171215;
+  --surface-3: #21181c;
+  --border: rgba(239, 68, 68, 0.14);
+  --border-strong: rgba(239, 68, 68, 0.32);
+  --accent: #ef4444;
+  --accent-strong: #dc2626;
+  --accent-soft: rgba(239, 68, 68, 0.14);
+  --accent-glow: rgba(239, 68, 68, 0.38);
+  --accent-fg: #ffffff;
+}
+
+/* 2. Emerald (Hacker Matrix) */
+[data-palette="emerald"] {
+  --accent: #059669;
+  --accent-strong: #047857;
+  --accent-soft: rgba(5, 150, 105, 0.11);
+  --accent-glow: rgba(5, 150, 105, 0.26);
+  --accent-fg: #ffffff;
+}
+.dark[data-palette="emerald"] {
+  --bg: #040906;
+  --surface: #09130c;
+  --surface-2: #0f1e14;
+  --surface-3: #152b1c;
+  --border: rgba(16, 185, 129, 0.16);
+  --border-strong: rgba(34, 197, 94, 0.34);
+  --accent: #22c55e;
+  --accent-strong: #16a34a;
+  --accent-soft: rgba(34, 197, 94, 0.14);
+  --accent-glow: rgba(34, 197, 94, 0.38);
+  --accent-fg: #031208;
+}
+
+/* 3. Cobalt (Navy SOC) */
+[data-palette="cobalt"] {
+  --accent: #0284c7;
+  --accent-strong: #0369a1;
+  --accent-soft: rgba(2, 132, 199, 0.11);
+  --accent-glow: rgba(2, 132, 199, 0.26);
+  --accent-fg: #ffffff;
+}
+.dark[data-palette="cobalt"] {
+  --bg: #050911;
+  --surface: #0b1220;
+  --surface-2: #121c30;
+  --surface-3: #192640;
+  --border: rgba(56, 189, 248, 0.15);
+  --border-strong: rgba(56, 189, 248, 0.32);
+  --accent: #38bdf8;
+  --accent-strong: #0ea5e9;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --accent-glow: rgba(56, 189, 248, 0.36);
+  --accent-fg: #04101a;
+}
+
+/* 4. Amber (Solar Ops) */
+[data-palette="amber"] {
+  --accent: #d97706;
+  --accent-strong: #b45309;
+  --accent-soft: rgba(217, 119, 6, 0.12);
+  --accent-glow: rgba(217, 119, 6, 0.26);
+  --accent-fg: #ffffff;
+}
+.dark[data-palette="amber"] {
+  --bg: #0a0805;
+  --surface: #13100b;
+  --surface-2: #1c1810;
+  --surface-3: #272116;
+  --border: rgba(245, 158, 11, 0.16);
+  --border-strong: rgba(245, 158, 11, 0.34);
+  --accent: #f59e0b;
+  --accent-strong: #d97706;
+  --accent-soft: rgba(245, 158, 11, 0.14);
+  --accent-glow: rgba(245, 158, 11, 0.35);
+  --accent-fg: #140e02;
+}
+
+/* 5. Violet (Stealth Pulse) */
+[data-palette="violet"] {
+  --accent: #7c3aed;
+  --accent-strong: #6d28d9;
+  --accent-soft: rgba(124, 58, 237, 0.11);
+  --accent-glow: rgba(124, 58, 237, 0.25);
+  --accent-fg: #ffffff;
+}
+.dark[data-palette="violet"] {
+  --bg: #08060c;
+  --surface: #110d18;
+  --surface-2: #191324;
+  --surface-3: #231b32;
+  --border: rgba(168, 85, 247, 0.16);
+  --border-strong: rgba(168, 85, 247, 0.34);
+  --accent: #a855f7;
+  --accent-strong: #9333ea;
+  --accent-soft: rgba(168, 85, 247, 0.15);
+  --accent-glow: rgba(168, 85, 247, 0.36);
+  --accent-fg: #ffffff;
+}
+
+/* 6. Arctic (Monochrome Steel) */
+[data-palette="arctic"] {
+  --accent: #18181b;
+  --accent-strong: #09090b;
+  --accent-soft: rgba(24, 24, 27, 0.08);
+  --accent-glow: rgba(24, 24, 27, 0.18);
+  --accent-fg: #ffffff;
+}
+.dark[data-palette="arctic"] {
+  --bg: #08090b;
+  --surface: #101216;
+  --surface-2: #181b21;
+  --surface-3: #22262f;
+  --border: rgba(226, 232, 240, 0.12);
+  --border-strong: rgba(226, 232, 240, 0.28);
+  --accent: #e2e8f0;
+  --accent-strong: #f8fafc;
+  --accent-soft: rgba(226, 232, 240, 0.12);
+  --accent-glow: rgba(226, 232, 240, 0.28);
+  --accent-fg: #090b0f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html[lang="ur"] {
+    font-family: var(--font-urdu);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse 68% 42% at 50% -10%, var(--accent-soft), transparent 72%),
+      linear-gradient(to right, rgba(128, 128, 128, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(128, 128, 128, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 44px 44px, 44px 44px;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(ellipse 64% 40% at 50% -8%, var(--accent-soft), transparent 72%),
+      linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 100% 100%, 44px 44px, 44px 44px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+html[lang="ur"] .font-display {
+  font-family: var(--font-urdu);
+  letter-spacing: 0 !important;
+}
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom Cursor Mode — hides default pointer/arrow on desktop */
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+/* Live Alerts Marquee Ticker */
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+@keyframes ticker-scroll-rtl {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 48s linear infinite;
+}
+html[dir="rtl"] .ticker-track {
+  animation-name: ticker-scroll-rtl;
+}
+.ticker-wrap:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Subtle scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}

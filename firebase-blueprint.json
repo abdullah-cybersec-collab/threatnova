@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated ThreatNova analyst profile with encrypted cloud vault (HKDF + AES-256-GCM ciphertext) and UI preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the account owner."
+        },
+        "handle": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24,
+          "pattern": "^[a-z0-9_]{3,24}$",
+          "description": "Unique lowercase username handle without @ prefix."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Display label shown inside the ThreatNova account header."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["analyst"],
+          "description": "Least-privilege default role; cannot be elevated by clients."
+        },
+        "emailVerified": {
+          "type": "boolean",
+          "description": "Mirror of client verification state for UI display."
+        },
+        "vaultSalt": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9+/=\\-_]+$",
+          "description": "Base64 random salt used with HKDF-SHA256 to derive the per-user AES-256-GCM key."
+        },
+        "vaultIv": {
+          "type": "string",
+          "minLength": 12,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9+/=\\-_]+$",
+          "description": "Base64 96-bit initialization vector for the latest AES-256-GCM vault payload."
+        },
+        "vaultCiphertext": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60000,
+          "description": "Base64 AES-256-GCM encrypted analyst vault containing saved watchlist IDs and private analyst notes."
+        },
+        "themePalette": {
+          "type": "string",
+          "enum": ["crimson", "emerald", "cobalt", "amber", "violet", "arctic"],
+          "description": "Synced active palette preference."
+        },
+        "colorMode": {
+          "type": "string",
+          "enum": ["dark", "light"],
+          "description": "Synced dark or light mode polarity."
+        },
+        "lang": {
+          "type": "string",
+          "enum": ["en", "ur"],
+          "description": "Synced interface language preference."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when account record was created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest profile or vault update."
+        }
+      },
+      "required": [
+        "uid",
+        "handle",
+        "displayName",
+        "role",
+        "emailVerified",
+        "vaultSalt",
+        "vaultIv",
+        "vaultCiphertext",
+        "themePalette",
+        "colorMode",
+        "lang",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HandleReservation": {
+      "title": "HandleReservation",
+      "description": "PII-free unique username index ensuring one handle maps strictly to one account UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID that owns this handle."
+        },
+        "handle": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24,
+          "pattern": "^[a-z0-9_]{3,24}$",
+          "description": "Unique lowercase username handle."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the handle was claimed (immutable)."
+        }
+      },
+      "required": ["uid", "handle", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only ThreatNova analyst profile with AES-256-GCM sealed cloud vault and preferences. No plaintext PII stored."
+    },
+    "/handles/{handleId}": {
+      "schema": { "$ref": "#/entities/HandleReservation" },
+      "description": "PII-free unique handle index (get-only by exact handle; list disabled to prevent enumeration)."
+    }
+  }
+}

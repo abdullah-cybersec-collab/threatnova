@@ -1,0 +1,6 @@
+{
+  "name": "CyberShield Intel",
+  "description": "Live cybersecurity threat intelligence dashboard by Abdullah Ansar featuring 19 research streams, CISA KEV catalog fusion, AI assistant, Urdu & English support, 6 themes with light/dark modes, text-to-speech reader, and animated cursor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
